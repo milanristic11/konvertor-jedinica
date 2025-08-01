@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Profesionalni konvertor jedinica: dužina, težina, temperatura. Minimalistički dizajn inspirisan Apple stilom." />
+  <title>Konvertor Jedinica</title>
+    <meta name="keywords" content="konvertor, jedinice, dužina, težina, temperatura, valuta, pretvarač, online, precizno, evro, dolar, dinar, celsius, kilometar, kilogram">
+  <meta name="author" content="Milan Ristić">
+  <meta property="og:title" content="Konvertor Jedinica">
+  <meta property="og:description" content="Brzo pretvorite dužinu, temperaturu, težinu i valute. Idealno za svakodnevnu upotrebu.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://konvertor-jedinica.netlify.app">
+  <meta property="og:image" content="https://konvertor-jedinica.netlify.app/favicon.png">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f2f2f7;
+      color: #1c1c1e;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      justify-items: center;
+    }
+    .card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 320px;
+      width: 100%;
+    }
+    .card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    input, select, button {
+      font-size: 1rem;
+      padding: 0.6rem;
+      margin: 0.5rem;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      outline: none;
+      width: 100%;
+    }
+    button {
+      background-color: #007aff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: #005fd1;
+    }
+    .result {
+      margin-top: 1rem;
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: #007aff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Konvertor Jedinica</h1>
+  <div class="card-container">
+    <!-- Kartica: Dužina -->
+    <div class="card">
+      <h2>Dužina</h2>
+      <input type="number" id="lengthInput" placeholder="Unesi vrednost" />
+      <select id="lengthFrom">
+        <option value="m">Metar</option>
+        <option value="cm">Centimetar</option>
+        <option value="km">Kilometar</option>
+        <option value="in">Inč</option>
+        <option value="ft">Stopa</option>
+      </select>
+      <select id="lengthTo">
+        <option value="m">Metar</option>
+        <option value="cm">Centimetar</option>
+        <option value="km">Kilometar</option>
+        <option value="in">Inč</option>
+        <option value="ft">Stopa</option>
+      </select>
+      <button onclick="convertLength()">Konvertuj</button>
+      <div class="result" id="lengthResult"></div>
+    </div>
+
+    <!-- Kartica: Temperatura -->
+    <div class="card">
+      <h2>Temperatura</h2>
+      <input type="number" id="tempInput" placeholder="Unesi vrednost" />
+      <select id="tempFrom">
+        <option value="C">Celzijus</option>
+        <option value="F">Fahrenheit</option>
+        <option value="K">Kelvin</option>
+      </select>
+      <select id="tempTo">
+        <option value="C">Celzijus</option>
+        <option value="F">Fahrenheit</option>
+        <option value="K">Kelvin</option>
+      </select>
+      <button onclick="convertTemperature()">Konvertuj</button>
+      <div class="result" id="tempResult"></div>
+    </div>
+
+    <!-- Kartica: Težina -->
+    <div class="card">
+      <h2>Težina</h2>
+      <input type="number" id="weightInput" placeholder="Unesi vrednost" />
+      <select id="weightFrom">
+        <option value="kg">Kilogram</option>
+        <option value="g">Gram</option>
+        <option value="lb">Funta</option>
+        <option value="oz">Unca</option>
+      </select>
+      <select id="weightTo">
+        <option value="kg">Kilogram</option>
+        <option value="g">Gram</option>
+        <option value="lb">Funta</option>
+        <option value="oz">Unca</option>
+      </select>
+      <button onclick="convertWeight()">Konvertuj</button>
+      <div class="result" id="weightResult"></div>
+    </div>
+
+    <!-- Kartica: Valuta -->
+    <div class="card">
+      <h2>Valuta</h2>
+      <input type="number" id="currencyInput" placeholder="Unesi iznos" />
+      <select id="currencyFrom">
+        <option value="EUR">EUR</option>
+        <option value="USD">USD</option>
+        <option value="RSD">RSD</option>
+        <option value="GBP">GBP</option>
+        <option value="CHF">CHF</option>
+        <option value="JPY">JPY</option>
+        <option value="CAD">CAD</option>
+        <option value="AUD">AUD</option>
+      </select>
+      <select id="currencyTo">
+        <option value="EUR">EUR</option>
+        <option value="USD">USD</option>
+        <option value="RSD">RSD</option>
+        <option value="GBP">GBP</option>
+        <option value="CHF">CHF</option>
+        <option value="JPY">JPY</option>
+        <option value="CAD">CAD</option>
+        <option value="AUD">AUD</option>
+      </select>
+      <button onclick="convertCurrency()">Konvertuj</button>
+      <div class="result" id="currencyResult"></div>
+    </div>
+  </div>
+
+  <script>
+    const lengthRates = {
+      m: 1,
+      cm: 100,
+      km: 0.001,
+      in: 39.3701,
+      ft: 3.28084,
+    };
+
+    const weightRates = {
+      kg: 1,
+      g: 1000,
+      lb: 2.20462,
+      oz: 35.274,
+    };
+
+    const currencyRates = {
+      EUR: 1,
+      USD: 1.1,
+      RSD: 117,
+      GBP: 0.85,
+      CHF: 0.95,
+      JPY: 130,
+      CAD: 1.45,
+      AUD: 1.6,
+    };
+
+
+    function convertLength() {
+      const input = parseFloat(document.getElementById('lengthInput').value);
+      const from = document.getElementById('lengthFrom').value;
+      const to = document.getElementById('lengthTo').value;
+      const result = document.getElementById('lengthResult');
+
+      if (isNaN(input)) {
+        result.textContent = 'Unesi brojčanu vrednost.';
+        return;
+      }
+
+      const inMeters = input / lengthRates[from];
+      const converted = inMeters * lengthRates[to];
+      result.textContent = `${input} ${from} = ${converted.toFixed(4)} ${to}`;
+    }
+
+    function convertTemperature() {
+      const input = parseFloat(document.getElementById('tempInput').value);
+      const from = document.getElementById('tempFrom').value;
+      const to = document.getElementById('tempTo').value;
+      const result = document.getElementById('tempResult');
+
+      if (isNaN(input)) {
+        result.textContent = 'Unesi brojčanu vrednost.';
+        return;
+      }
+
+      let tempInC;
+      if (from === 'C') tempInC = input;
+      else if (from === 'F') tempInC = (input - 32) * (5 / 9);
+      else if (from === 'K') tempInC = input - 273.15;
+
+      let finalTemp;
+      if (to === 'C') finalTemp = tempInC;
+      else if (to === 'F') finalTemp = (tempInC * 9 / 5) + 32;
+      else if (to === 'K') finalTemp = tempInC + 273.15;
+
+      result.textContent = `${input}°${from} = ${finalTemp.toFixed(2)}°${to}`;
+    }
+
+    function convertWeight() {
+      const input = parseFloat(document.getElementById('weightInput').value);
+      const from = document.getElementById('weightFrom').value;
+      const to = document.getElementById('weightTo').value;
+      const result = document.getElementById('weightResult');
+
+      if (isNaN(input)) {
+        result.textContent = 'Unesi brojčanu vrednost.';
+        return;
+      }
+
+      const inKg = input / weightRates[from];
+      const converted = inKg * weightRates[to];
+      result.textContent = `${input} ${from} = ${converted.toFixed(4)} ${to}`;
+    }
+
+    function convertCurrency() {
+      const value = parseFloat(document.getElementById('currencyInput').value);
+      const from = document.getElementById('currencyFrom').value;
+      const to = document.getElementById('currencyTo').value;
+      const result = document.getElementById('currencyResult');
+      if (isNaN(value)) {
+        result.textContent = 'Unesi broj!';
+        return;
+      }
+      const valueInEUR = value / currencyRates[from];
+      const converted = valueInEUR * currencyRates[to];
+      result.textContent = `${value} ${from} = ${converted.toFixed(2)} ${to}`;
+    }
+  </script>
+</body>
+</html>
